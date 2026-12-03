@@ -12,10 +12,31 @@ def verify_data():
     except FileNotFoundError:
         print("File not found")
 
+# The code below processes the data, attributing data to new lists
+
+def process_data(filename):
+    untreated_conc = []
+    untreated_rate = []
+    treated_conc = []
+    treated_rate = []
+
+    with open(filename,'r') as file:
+        reader = csv.reader(file)
+        next(reader)
+        for row in reader:
+            if int(row[0]) < 12:
+                untreated_conc.append(float(row[1]))
+                untreated_rate.append(float(row[2]))
+            if int(row[0]) > 12:
+                treated_conc.append(float(row[1]))
+                treated_rate.append(float(row[2]))
+    return untreated_conc,untreated_rate,treated_conc,treated_rate
+
 # The code below defines the main function
 
 def main():
     verify_data()
+    untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
 
 # Running the full code
 
