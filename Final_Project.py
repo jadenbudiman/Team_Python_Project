@@ -69,6 +69,17 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     treated_r2 = treated_model.score(treated_x, treated_y)
     print(f"R-squared: {treated_r2:.3f}")
 
+    # 5- Making Predictions: Predict values for the original X data
+    untreated_y_predict = untreated_model.predict(untreated_x)
+    treated_y_predicted = treated_model.predict(treated_x)
+
+    # 6- Visualizing the Regression Model: Plot scatter points and regression lines
+    plt.scatter(untreated_concentration, untreated_reaction, color='blue', label='Untreated Data')
+    plt.plot(untreated_concentration, untreated_y_predict, color='blue', label='Untreated Linear Fit')
+
+    plt.scatter(treated_concentration, treated_reaction, color='red', label='Treated Data')
+    plt.plot(treated_concentration, treated_y_predicted, color='red', label='Treated Linear Fit')
+
 
 def main():
     verify_data()
