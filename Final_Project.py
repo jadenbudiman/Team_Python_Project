@@ -67,6 +67,14 @@ def untreated_polynomial_regression (untreated_conc, untreated_rate):
 
     return untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth
 
+def untreated_data_plot (untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth):
+    plt.scatter(untreated_c, untreated_r, color='pink', label='Untreated')
+    plt.plot(untreated_c_smooth, untreated_r_smooth, color='blue', label = 'Rate of Reaction as a Function of Concentration of Substrate Untreated with Puromycin')
+    plt.xlabel("Concentrations (ppm)")
+    plt.ylabel("Rate (counts/min^2)")
+    plt.legend()
+    plt.show()
+
 # The code below defines the main function
 
 def main():
