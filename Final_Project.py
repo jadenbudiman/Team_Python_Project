@@ -52,6 +52,7 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     treated_x = np.array(treated_concentration)
     treated_y = np.array(treated_reaction)
 
+
 def main():
     verify_data()
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
