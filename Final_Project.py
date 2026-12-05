@@ -1,4 +1,5 @@
 import csv
+import matplotlib.pyplot as plt
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -30,12 +31,16 @@ def process_data(filename):
         reader = csv.reader(file)
         next(reader)
         for row in reader:
-            if int(row[0]) < 12:
-                untreated_conc.append(float(row[1]))
-                untreated_rate.append(float(row[2]))
-            if int(row[0]) > 12:
+            if not row or len(row) < 4: # Check for missing columns and skip them
+               continue
+            if row[1].strip() == "" or row[2].strip() == "" # Check for empty cells 
+               continue 
+            if int(row[0]) <= 12:
                 treated_conc.append(float(row[1]))
                 treated_rate.append(float(row[2]))
+            else: 
+                untreated_conc.append(float(row[1]))
+                untreated_rate.append(float(row[2]))
     return untreated_conc,untreated_rate,treated_conc,treated_rate
 
 
