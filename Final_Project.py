@@ -104,6 +104,8 @@ def scatter_plot(untreated_concentration, untreated_reaction, treated_concentrat
 def main():
     verify_data()
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
+    fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate)
+    scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
 
 # Running the full code
 
