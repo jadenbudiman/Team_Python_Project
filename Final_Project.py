@@ -1,5 +1,11 @@
 import csv
 
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
 # The code below ensures that the file is detectable and readable.
 
 def verify_data():
@@ -31,6 +37,7 @@ def process_data(filename):
                 treated_conc.append(float(row[1]))
                 treated_rate.append(float(row[2]))
     return untreated_conc,untreated_rate,treated_conc,treated_rate
+
 
 # The code below defines the main function
 
