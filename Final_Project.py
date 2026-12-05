@@ -60,6 +60,15 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     untreated_model = LinearRegression()
     treated_model = LinearRegression()
 
+    # 4- Training the Model and Evaluating R² Score
+    untreated_model.fit(untreated_x, untreated_y)
+    untreated_r2 = untreated_model.score(untreated_x, untreated_y)
+    print(f"R-squared: {untreated_r2:.2f}")
+
+    treated_model.fit(treated_x, treated_y)
+    treated_r2 = treated_model.score(treated_x, treated_y)
+    print(f"R-squared: {treated_r2:.3f}")
+
 
 def main():
     verify_data()
