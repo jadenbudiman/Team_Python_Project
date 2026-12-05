@@ -43,8 +43,14 @@ def process_data(filename):
                 untreated_rate.append(float(row[2]))
     return untreated_conc,untreated_rate,treated_conc,treated_rate
 
+def fit_linear_regression(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
+    plt.figure(figsize=(8, 6))
 
-# The code below defines the main function
+    # 1- Preparing the data: Convert lists to NumPy arrays
+    untreated_x = np.array(untreated_concentration)
+    untreated_y = np.array(untreated_reaction)
+    treated_x = np.array(treated_concentration)
+    treated_y = np.array(treated_reaction)
 
 def main():
     verify_data()
