@@ -1,6 +1,7 @@
 import csv
 import matplotlib.pyplot as plt
 
+import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression
@@ -32,7 +33,7 @@ def process_data(filename):
         for row in reader:
             if not row or len(row) < 4: # Check for missing columns and skip them
                continue
-            if row[1].strip() == "" or row[2].strip() == "": # Check for empty cells
+            if row[1].strip() == "" or row[2].strip() == "" # Check for empty cells 
                continue 
             if int(row[0]) <= 12:
                 treated_conc.append(float(row[1]))
@@ -42,47 +43,69 @@ def process_data(filename):
                 untreated_rate.append(float(row[2]))
     return untreated_conc,untreated_rate,treated_conc,treated_rate
 
-def untreated_polynomial_regression (untreated_conc, untreated_rate):
-    #Prepare the untreated data
-    untreated_c = np.array(untreated_conc).reshape(-1, 1)
-    untreated_r = np.array(untreated_rate)
+def fit_linear_regression(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
+    plt.figure(figsize=(8, 6))
 
-    #Train the model
-    poly = PolynomialFeatures(degree=2, include_bias = False)
-    untreated_c_poly = poly.fit_transform(untreated_c) # the untreated concentrations become squared
+    # 1- Preparing the data: Convert lists to NumPy arrays
+    untreated_x = np.array(untreated_concentration)
+    untreated_y = np.array(untreated_reaction)
+    treated_x = np.array(treated_concentration)
+    treated_y = np.array(treated_reaction)
 
-    #Fit the linear regression model on the new (transformed) features
-    model = LinearRegression()
-    model.fit(untreated_c_poly,untreated_r)
+    # 2- Preparing X for Scikit-learn: Reshape X to a two-dimensional array
+    untreated_x = untreated_x.reshape(-1, 1)
+    treated_x = treated_x.reshape(-1, 1)
 
-    #Make predictions and evaluate the model with the r^2 value
-    predicted_rate = model.predict(untreated_c_poly)
-    r2 = model.score(untreated_c_poly, untreated_r)
-    print("The R-squared value for the untreated data is: ", r2)
+    # 3- Create the model: Initialize the LinearRegression
+    untreated_model = LinearRegression()
+    treated_model = LinearRegression()
 
-    #Will allow to draw a smooth curve across the concentration range instead of straight line segments connecting scattered data points
-    untreated_c_smooth = np.linspace(untreated_c.min(), untreated_c.max(), 100).reshape(-1,1)
-    untreated_c_smooth_poly = poly.transform(untreated_c_smooth)
-    untreated_r_smooth = model.predict(untreated_c_smooth_poly)
+    # 4- Training the Model and Evaluating R² Score
+    untreated_model.fit(untreated_x, untreated_y)
+    untreated_r2 = untreated_model.score(untreated_x, untreated_y)
+    print(f"R-squared: {untreated_r2:.3f}")
 
-    return untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth
+    treated_model.fit(treated_x, treated_y)
+    treated_r2 = treated_model.score(treated_x, treated_y)
+    print(f"R-squared: {treated_r2:.3f}")
 
-def untreated_data_plot (untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth):
-    plt.scatter(untreated_c, untreated_r, color='pink', label='Untreated')
-    plt.plot(untreated_c_smooth, untreated_r_smooth, color='blue', label = 'Rate of Reaction as a Function of Concentration of Substrate Untreated with Puromycin')
-    plt.xlabel("Concentrations (ppm)")
-    plt.ylabel("Rate (counts/min^2)")
+    # 5- Making Predictions: Predict values for the original X data
+    untreated_y_predict = untreated_model.predict(untreated_x)
+    treated_y_predicted = treated_model.predict(treated_x)
+
+    # 6- Visualizing the Regression Model: Plot scatter points and regression lines
+    plt.scatter(untreated_concentration, untreated_reaction, color='blue', label='Untreated Data')
+    plt.plot(untreated_concentration, untreated_y_predict, color='blue', label='Untreated Linear Fit')
+
+    plt.scatter(treated_concentration, treated_reaction, color='red', label='Treated Data')
+    plt.plot(treated_concentration, treated_y_predicted, color='red', label='Treated Linear Fit')
+
+    # Plot labels, title, legend, and display the graph
+    plt.title("Enzyme Reaction Rate (counts/min²) vs. Substrate Concentration (ppm)")
+    plt.xlabel("Substrate Concentration (ppm)")
+    plt.ylabel("Enzyme Reaction Rate (counts/min²)")
     plt.legend()
+    plt.grid(True)
     plt.show()
 
-# The code below defines the main function
+# Scatter Plot
+def scatter_plot(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
+    plt.figure(figsize=(8, 6))
+    plt.scatter(untreated_concentration, untreated_reaction, color='blue', label='Untreated Data')
+    plt.scatter(treated_concentration, treated_reaction, color='red', label='Treated Data')
+    plt.title("Enzyme Reaction Rate (counts/min²) vs. Substrate Concentration (ppm)")
+    plt.xlabel("Substrate Concentration (ppm)")
+    plt.ylabel("Enzyme Reaction Rate (counts/min²)")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+
 
 def main():
     verify_data()
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
-
-    untreated_polynomial_regression(untreated_conc, untreated_rate)
-    untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth = (untreated_polynomial_regression(untreated_conc, untreated_rate))
+    fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate)
+    scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
 
 # Running the full code
 
