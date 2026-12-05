@@ -52,6 +52,14 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     treated_x = np.array(treated_concentration)
     treated_y = np.array(treated_reaction)
 
+    # 2- Preparing X for Scikit-learn: Reshape X to a two-dimensional array
+    untreated_x = untreated_x.reshape(-1, 1)
+    treated_x = treated_x.reshape(-1, 1)
+
+    # 3- Create the model: Initialize the LinearRegression
+    untreated_model = LinearRegression()
+    treated_model = LinearRegression()
+
 
 def main():
     verify_data()
