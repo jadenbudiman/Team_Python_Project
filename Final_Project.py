@@ -80,6 +80,14 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     plt.scatter(treated_concentration, treated_reaction, color='red', label='Treated Data')
     plt.plot(treated_concentration, treated_y_predicted, color='red', label='Treated Linear Fit')
 
+    # Plot labels, title, legend, and display the graph
+    plt.title("Enzyme Reaction Rate (counts/min²) vs. Substrate Concentration (ppm)")
+    plt.xlabel("Substrate Concentration (ppm)")
+    plt.ylabel("Enzyme Reaction Rate (counts/min²)")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+
 
 def main():
     verify_data()
