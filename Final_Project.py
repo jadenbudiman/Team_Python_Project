@@ -198,6 +198,9 @@ def main():
     untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth = (untreated_polynomial_regression(untreated_conc, untreated_rate))
     untreated_data_plot(untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth)
 
+    treated_polynomial_regression(treated_conc, treated_rate)
+    treated_c, treated_r, treated_c_smooth, treated_r_smooth = (treated_polynomial_regression(treated_conc, treated_rate))
+    treated_data_plot(treated_c, treated_r, treated_c_smooth, treated_r_smooth)
 
 # Running the full code
 
