@@ -108,6 +108,13 @@ def untreated_polynomial_regression (untreated_conc, untreated_rate):
     r2 = model.score(untreated_c_poly, untreated_r)
     print("The R-squared value for the untreated data is: ", r2)
 
+    # Will allow to draw a smooth curve across the concentration range instead of straight line segments connecting scattered data points
+    untreated_c_smooth = np.linspace(untreated_c.min(), untreated_c.max(), 100).reshape(-1, 1)
+    untreated_c_smooth_poly = poly.transform(untreated_c_smooth)
+    untreated_r_smooth = model.predict(untreated_c_smooth_poly)
+
+    return untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth
+
 
 # Scatter Plot
 def scatter_plot(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
@@ -146,6 +153,9 @@ def main():
     fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate)
     scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
     plot_density('enzyme_data.csv')
+
+    untreated_polynomial_regression(untreated_conc, untreated_rate)
+    untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth = (untreated_polynomial_regression(untreated_conc, untreated_rate))
 
 # Running the full code
 
