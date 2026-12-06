@@ -119,10 +119,34 @@ def untreated_data_plot (untreated_c, untreated_r, untreated_c_smooth, untreated
     plt.scatter(untreated_c, untreated_r, color='pink', label='Untreated')
     plt.plot(untreated_c_smooth, untreated_r_smooth, color='blue', label = 'Rate of Reaction as a Function of Concentration of Substrate Untreated with Puromycin')
     plt.xlabel("Concentrations (ppm)")
-    plt.ylabel("Rate (counts/min^2)")
+    plt.ylabel("Rate of reaction (counts/min^2)")
     plt.legend()
     plt.show()
 
+def treated_polynomial_regression (treated_conc, treated_rate):
+    #Prepare the treated data
+    treated_c = np.array(treated_conc).reshape(-1, 1)
+    treated_r = np.array(treated_rate)
+
+    #Train the model
+    poly = PolynomialFeatures(degree=2, include_bias = False)
+    treated_c_poly = poly.fit_transform(treated_c) # the treated concentrations become squared
+
+    #Fit the linear regression model on the new (transformed) features
+    model = LinearRegression()
+    model.fit(treated_c_poly,treated_r)
+
+    # Make predictions and evaluate the model with the r^2 value
+    predicted_rate = model.predict(treated_c_poly)
+    r2 = model.score(treated_c_poly, treated_r)
+    print("The R-squared value for the treated data is: ", r2)
+
+    # Will allow to draw a smooth curve across the concentration range instead of straight line segments connecting scattered data points
+    treated_c_smooth = np.linspace(treated_c.min(), treated_c.max(), 100).reshape(-1, 1)
+    treated_c_smooth_poly = poly.transform(treated_c_smooth)
+    treated_r_smooth = model.predict(treated_c_smooth_poly)
+
+    return treated_c, treated_r, treated_c_smooth, treated_r_smooth
 
 # Scatter Plot
 def scatter_plot(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
