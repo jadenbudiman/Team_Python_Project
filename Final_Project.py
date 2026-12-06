@@ -6,6 +6,8 @@ import numpy as np
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
+import seaborn as sns
+import pandas as pd
 
 # The code below ensures that the file is detectable and readable.
 
@@ -33,7 +35,7 @@ def process_data(filename):
         for row in reader:
             if not row or len(row) < 4: # Check for missing columns and skip them
                continue
-            if row[1].strip() == "" or row[2].strip() == "" # Check for empty cells 
+            if row[1].strip() == "" or row[2].strip() == "": # Check for empty cells
                continue 
             if int(row[0]) <= 12:
                 treated_conc.append(float(row[1]))
@@ -100,12 +102,30 @@ def scatter_plot(untreated_concentration, untreated_reaction, treated_concentrat
     plt.grid(True)
     plt.show()
 
+def plot_density(filename):
+    raw_data = pd.read_csv(filename)
+    plt.figure(figsize=(8, 5))
+
+    # Generating the density plot
+    sns.kdeplot(data=raw_data, x="rate", hue="state", fill=True)
+
+    # Required plot formatting: descriptive title, labeled axes, and legend
+    plt.title("Density Distribution of Enzyme Reaction Rates by Treatment State", fontsize=12)
+    plt.xlabel("Reaction Rate (counts/min/min)", fontsize=10)
+    plt.ylabel("Probability Density", fontsize=10)
+    plt.grid(True, linestyle="--", alpha=0.5)
+
+    # Save the plot for your final report and display it
+    plt.tight_layout()
+    plt.savefig("enzyme_rate_density_plot.png", dpi=300)
+    plt.show()
 
 def main():
     verify_data()
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
     fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate)
     scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
+    plot_density('enzyme_data.csv')
 
 # Running the full code
 
