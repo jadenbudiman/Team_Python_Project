@@ -148,6 +148,14 @@ def treated_polynomial_regression (treated_conc, treated_rate):
 
     return treated_c, treated_r, treated_c_smooth, treated_r_smooth
 
+def treated_data_plot (treated_c, treated_r, treated_c_smooth, treated_r_smooth):
+    plt.scatter(treated_c, treated_r, color='pink', label='Treated')
+    plt.plot(treated_c_smooth, treated_r_smooth, color='blue', label = 'Rate of Reaction as a Function of Concentration of Substrate Treated with Puromycin')
+    plt.xlabel("Concentrations (ppm)")
+    plt.ylabel("Rate (counts/min^2)")
+    plt.legend()
+    plt.show()
+
 # Scatter Plot
 def scatter_plot(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
     plt.figure(figsize=(8, 6))
