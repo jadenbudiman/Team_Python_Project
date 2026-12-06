@@ -187,7 +187,6 @@ def plot_density(filename):
     plt.savefig("enzyme_rate_density_plot.png", dpi=300)
     plt.show()
 
-
 def main():
     verify_data()
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
@@ -197,7 +196,7 @@ def main():
 
     combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
 
-    line_plot(untreated_c, untreated_r, treated_c, treated_r)
+    line_plot(untreated_conc, untreated_rate, treated_rate, treated_conc)
 
 # Running the full code
 
