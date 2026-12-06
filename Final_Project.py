@@ -143,10 +143,10 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
 #Line Plot
 def line_plot (untreated_c, untreated_r, treated_r, treated_c):
     #Plot untreated experimental data
-    plt.plot(untreated_c, untreated_r, marker = 'o', color = 'green', label = "Untreated")
+    plt.plot(untreated_c, untreated_r, marker = 'o', color = 'blue', label = "Untreated")
 
     #Plot treated experimental data
-    plt.plot(treated_c, treated_r, marker = 'o', color = 'purple', label = "Treated")
+    plt.plot(treated_c, treated_r, marker = 'o', color = 'red', label = "Treated")
 
     #Add graph labels, title and formatting
     plt.xlabel("Concentration (ppm)")
