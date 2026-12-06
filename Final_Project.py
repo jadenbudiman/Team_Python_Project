@@ -192,13 +192,14 @@ def main():
     verify_data()
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
     fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate)
-    scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
-    plot_density('enzyme_data.csv')
 
     combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
 
+    scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
+
     line_plot(untreated_conc, untreated_rate, treated_rate, treated_conc)
 
+    plot_density('enzyme_data.csv')
 # Running the full code
 
 main()
