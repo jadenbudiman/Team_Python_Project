@@ -156,6 +156,23 @@ def treated_data_plot (treated_c, treated_r, treated_c_smooth, treated_r_smooth)
     plt.legend()
     plt.show()
 
+#Line Plot
+def line_plot (untreated_c, untreated_r, treated_r, treated_c):
+    #Plot untreated experimental data
+    plt.plot(untreated_c, untreated_r, marker = 'o', color = 'green', label = "Untreated")
+
+    #Plot treated experimental data
+    plt.plot(treated_c, treated_r, marker = 'o', color = 'purple', label = "Treated")
+
+    #Add graph labels, title and formatting
+    plt.xlabel("Concentration (ppm)")
+    plt.ylabel("Rate of reaction (counts/min^2)")
+    plt.grid(True)
+    plt.legend()
+
+    #Display the graph
+    plt.show()
+
 # Scatter Plot
 def scatter_plot(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
     plt.figure(figsize=(8, 6))
@@ -201,6 +218,8 @@ def main():
     treated_polynomial_regression(treated_conc, treated_rate)
     treated_c, treated_r, treated_c_smooth, treated_r_smooth = (treated_polynomial_regression(treated_conc, treated_rate))
     treated_data_plot(treated_c, treated_r, treated_c_smooth, treated_r_smooth)
+
+    line_plot(untreated_c, untreated_r, treated_c, treated_r)
 
 # Running the full code
 
