@@ -149,7 +149,7 @@ def line_plot (untreated_c, untreated_r, treated_r, treated_c):
     plt.plot(treated_c, treated_r, marker = 'o', color = 'red', label = "Treated")
 
     #Add graph labels, title and formatting
-    plt.title("Rate of Reaction as a Function of Enzyme Concentration")
+    plt.title("Rate of Reaction as a Function of Substrate Concentration")
     plt.xlabel("Concentration (ppm)")
     plt.ylabel("Rate of reaction (counts/min^2)")
     plt.grid(True)
