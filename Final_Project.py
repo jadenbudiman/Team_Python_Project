@@ -65,11 +65,11 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     # 4- Training the Model and Evaluating R² Score
     untreated_model.fit(untreated_x, untreated_y)
     untreated_r2 = untreated_model.score(untreated_x, untreated_y)
-    print(f"R-squared: {untreated_r2:.3f}")
+    print(f"The R-squared value for the Linear Regression of the untreated data is: {untreated_r2:.3f}")
 
     treated_model.fit(treated_x, treated_y)
     treated_r2 = treated_model.score(treated_x, treated_y)
-    print(f"R-squared: {treated_r2:.3f}")
+    print(f"The R-squared value for the Linear Regression of the treated data is: {treated_r2:.3f}")
 
     # 5- Making Predictions: Predict values for the original X data
     untreated_y_predict = untreated_model.predict(untreated_x)
@@ -113,9 +113,9 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
 
     #R squared values for both sets of data
     r_squared = untreated_model.score(untreated_c_poly, untreated_r)
-    print(f"The R-squared value for the untreated data is: {r_squared:.3f} ")
+    print(f"The R-squared value for the Polynomial Regression of the untreated data is: {r_squared:.3f} ")
     r_2 = treated_model.score(treated_c_poly, treated_r)
-    print(f"The R-squared value for the treated data is: {r_2:.3f} ")
+    print(f"The R-squared value for the Polynomial Regression of the treated data is: {r_2:.3f} ")
 
     #Visualize the curve
     untreated_c_smooth = np.linspace(untreated_c.min(), untreated_c.max(), 100).reshape(-1,1)
@@ -149,6 +149,7 @@ def line_plot (untreated_c, untreated_r, treated_r, treated_c):
     plt.plot(treated_c, treated_r, marker = 'o', color = 'red', label = "Treated")
 
     #Add graph labels, title and formatting
+    plt.title("Rate of Reaction as a Function of Enzyme Concentration")
     plt.xlabel("Concentration (ppm)")
     plt.ylabel("Rate of reaction (counts/min^2)")
     plt.grid(True)
