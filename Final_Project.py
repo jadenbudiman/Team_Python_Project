@@ -90,76 +90,8 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     plt.grid(True)
     plt.show()
 
-def untreated_polynomial_regression (untreated_conc, untreated_rate):
-    #Prepare the untreated data
-    untreated_c = np.array(untreated_conc).reshape(-1, 1)
-    untreated_r = np.array(untreated_rate)
-
-    #Train the model
-    poly = PolynomialFeatures(degree=2, include_bias = False)
-    untreated_c_poly = poly.fit_transform(untreated_c) # the untreated concentrations become squared
-
-    #Fit the linear regression model on the new (transformed) features
-    model = LinearRegression()
-    model.fit(untreated_c_poly,untreated_r)
-
-    # Make predictions and evaluate the model with the r^2 value
-    predicted_rate = model.predict(untreated_c_poly)
-    r2 = model.score(untreated_c_poly, untreated_r)
-    print("The R-squared value for the untreated data is: ", r2)
-
-    # Will allow to draw a smooth curve across the concentration range instead of straight line segments connecting scattered data points
-    untreated_c_smooth = np.linspace(untreated_c.min(), untreated_c.max(), 100).reshape(-1, 1)
-    untreated_c_smooth_poly = poly.transform(untreated_c_smooth)
-    untreated_r_smooth = model.predict(untreated_c_smooth_poly)
-
-    return untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth
-
-def untreated_data_plot (untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth):
-    plt.scatter(untreated_c, untreated_r, color='pink', label='Untreated')
-    plt.plot(untreated_c_smooth, untreated_r_smooth, color='blue', label="Polynomial Regression of the Untreated Data")
-    plt.title("Rate of Reaction as a Function of Concentration of Substrate Untreated with Puromycin")
-    plt.xlabel("Enzyme Concentration (ppm)")
-    plt.ylabel("Rate of reaction (counts/min^2)")
-    plt.legend()
-    plt.show()
-
-def treated_polynomial_regression (treated_conc, treated_rate):
-    #Prepare the treated data
-    treated_c = np.array(treated_conc).reshape(-1, 1)
-    treated_r = np.array(treated_rate)
-
-    #Train the model
-    poly = PolynomialFeatures(degree=2, include_bias = False)
-    treated_c_poly = poly.fit_transform(treated_c) # the treated concentrations become squared
-
-    #Fit the linear regression model on the new (transformed) features
-    model = LinearRegression()
-    model.fit(treated_c_poly,treated_r)
-
-    # Make predictions and evaluate the model with the r^2 value
-    predicted_rate = model.predict(treated_c_poly)
-    r2 = model.score(treated_c_poly, treated_r)
-    print("The R-squared value for the treated data is: ", r2)
-
-    # Will allow to draw a smooth curve across the concentration range instead of straight line segments connecting scattered data points
-    treated_c_smooth = np.linspace(treated_c.min(), treated_c.max(), 100).reshape(-1, 1)
-    treated_c_smooth_poly = poly.transform(treated_c_smooth)
-    treated_r_smooth = model.predict(treated_c_smooth_poly)
-
-    return treated_c, treated_r, treated_c_smooth, treated_r_smooth
-
-def treated_data_plot (treated_c, treated_r, treated_c_smooth, treated_r_smooth):
-    plt.scatter(treated_c, treated_r, color='pink', label='Treated')
-    plt.plot(treated_c_smooth, treated_r_smooth, color='blue', label = 'Polynomial Regression of the Untreated Data')
-    plt.title("Rate of Reaction as a Function of Concentration of Substrate Treated with Puromycin")
-    plt.xlabel("Enzyme Concentration (ppm)")
-    plt.ylabel("Rate (counts/min^2)")
-    plt.legend()
-    plt.show()
-
 def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate):
-    plt.figure(figsize=(8, 6))
+    plt.figure(figsize=(12, 10))
 
     #Prepare the untreated and treated data
     untreated_c = np.array(untreated_conc).reshape(-1,1)
@@ -262,14 +194,6 @@ def main():
     fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate)
     scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
     plot_density('enzyme_data.csv')
-
-    untreated_polynomial_regression(untreated_conc, untreated_rate)
-    untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth = (untreated_polynomial_regression(untreated_conc, untreated_rate))
-    untreated_data_plot(untreated_c, untreated_r, untreated_c_smooth, untreated_r_smooth)
-
-    treated_polynomial_regression(treated_conc, treated_rate)
-    treated_c, treated_r, treated_c_smooth, treated_r_smooth = (treated_polynomial_regression(treated_conc, treated_rate))
-    treated_data_plot(treated_c, treated_r, treated_c_smooth, treated_r_smooth)
 
     combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
 
