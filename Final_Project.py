@@ -103,6 +103,12 @@ def untreated_polynomial_regression (untreated_conc, untreated_rate):
     model = LinearRegression()
     model.fit(untreated_c_poly,untreated_r)
 
+    # Make predictions and evaluate the model with the r^2 value
+    predicted_rate = model.predict(untreated_c_poly)
+    r2 = model.score(untreated_c_poly, untreated_r)
+    print("The R-squared value for the untreated data is: ", r2)
+
+
 # Scatter Plot
 def scatter_plot(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
     plt.figure(figsize=(8, 6))
