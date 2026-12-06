@@ -90,6 +90,19 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     plt.grid(True)
     plt.show()
 
+def untreated_polynomial_regression (untreated_conc, untreated_rate):
+    #Prepare the untreated data
+    untreated_c = np.array(untreated_conc).reshape(-1, 1)
+    untreated_r = np.array(untreated_rate)
+
+    #Train the model
+    poly = PolynomialFeatures(degree=2, include_bias = False)
+    untreated_c_poly = poly.fit_transform(untreated_c) # the untreated concentrations become squared
+
+    #Fit the linear regression model on the new (transformed) features
+    model = LinearRegression()
+    model.fit(untreated_c_poly,untreated_r)
+
 # Scatter Plot
 def scatter_plot(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
     plt.figure(figsize=(8, 6))
@@ -119,6 +132,7 @@ def plot_density(filename):
     plt.tight_layout()
     plt.savefig("enzyme_rate_density_plot.png", dpi=300)
     plt.show()
+
 
 def main():
     verify_data()
