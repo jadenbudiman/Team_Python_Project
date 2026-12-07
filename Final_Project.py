@@ -13,14 +13,14 @@ import pandas as pd
 # [1] DATA HANDLING AND PROCESSING
 
 def read_file():
+    '''Read 'enzyme_data_2.csv' into a pandas DataFrame and return it'''
     try:
         return pd.read_csv('enzyme_data_2.csv')
     except FileNotFoundError:
         print("File not found")
 
-# The code below processes the data, attributing data to new lists
-
 def process_data(filename):
+    '''Parse enzyme CSV data into separate concentration and rate lists by treatment group'''
     untreated_conc = []
     untreated_rate = []
     treated_conc = []
@@ -205,6 +205,7 @@ def scatter_plot(untreated_concentration, untreated_reaction, treated_concentrat
 # e) Density plot
 
 def plot_density():
+    '''Generate a density plot of reaction rates grouped by treatment state.'''
     # Reading the file
     raw_data = read_file()
     plt.figure(figsize=(8, 5))
@@ -226,6 +227,8 @@ def plot_density():
 # [3] MAIN FUNCTION
 
 def main():
+    read_file()
+
     # Attributing data from the CSV file to lists in the code
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data_2.csv')
     print(" ")
