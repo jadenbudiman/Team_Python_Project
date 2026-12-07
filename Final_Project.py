@@ -12,9 +12,7 @@ import pandas as pd
 
 # [1] DATA HANDLING AND PROCESSING
 
-# The code below ensures that the file is detectable and readable.
-
-def open_file():
+def read_file():
     try:
         return pd.read_csv('enzyme_data_2.csv')
     except FileNotFoundError:
@@ -208,7 +206,7 @@ def scatter_plot(untreated_concentration, untreated_reaction, treated_concentrat
 
 def plot_density():
     # Reading the file
-    raw_data = open_file()
+    raw_data = read_file()
     plt.figure(figsize=(8, 5))
 
     # Generating the density plot
@@ -228,9 +226,6 @@ def plot_density():
 # [3] MAIN FUNCTION
 
 def main():
-    # Calling function that verifies data
-    open_file()
-
     # Attributing data from the CSV file to lists in the code
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data_2.csv')
     print(" ")
