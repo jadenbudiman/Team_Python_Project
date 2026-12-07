@@ -15,7 +15,7 @@ import pandas as pd
 def read_file():
     '''Read 'enzyme_data_2.csv' into a pandas DataFrame and return it'''
     try:
-        return pd.read_csv('enzyme_data_2.csv')
+        return pd.read_csv('enzyme_data_2.csv') 
     except FileNotFoundError:
         print("File not found")
 
@@ -24,11 +24,10 @@ untreated_conc: concentration of substrate that is untreated with puromycin
 untreated_rate: enzyme reaction rates with substrate that is untreated with puromycin
 treated_conc: concentration of substrate that is treated with puromycin
 treated_rate: enzyme reaction rates with substrate that is treated with puromycin
-
-ALl concentrations are given in ppm (parts per million) and all reaction rates, in counts/min^2 """
+All concentrations are given in ppm (parts per million) and all reaction rates, in counts/min^2 """
 
 def process_data(filename):
-    '''Parse enzyme CSV data into separate concentration and rate lists by treatment group'''
+    #Parse enzyme CSV data into separate concentration and rate lists by treatment group
     untreated_conc = []
     untreated_rate = []
     treated_conc = []
@@ -93,11 +92,11 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     print(f"The R-squared value for the Linear Regression of the treated data is: {treated_r2:.3f}")
 
     # Make a prediction for 1.7 ppm using the linear model
-    untreated_pred_17 = untreated_model.predict([[1.7]])
-    treated_pred_17 = treated_model.predict([[1.7]])
+    untreated_pred_25 = untreated_model.predict([[2.5]])
+    treated_pred_25 = treated_model.predict([[2.5]])
 
-    print(f"Untreated Linear Prediction at 1.7 ppm: {untreated_pred_17[0]:.3f}")
-    print(f"Treated Linear Prediction at 1.7 ppm: {treated_pred_17[0]:.3f}")
+    print(f"Untreated Linear Prediction at 2.5 ppm: {untreated_pred_25[0]:.3f} counts/min²")
+    print(f"Treated Linear Prediction at 2.5 ppm: {treated_pred_25[0]:.3f} counts/min²")
 
     # Generate predictions for plotting lines
     untreated_reaction_predict = untreated_model.predict(untreated_concentration)
@@ -160,12 +159,12 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     print(f"The R-squared value for the Polynomial Regression of the treated data is: {r_2:.3f} ")
 
     # Make predictions for 1.7 ppm using polynomial feature transformation
-    new_conc = np.array([[1.7]])
-    untreated_poly_pred_17 = untreated_model.predict(untreated_poly.transform(new_conc))
-    treated_poly_pred_17 = treated_model.predict(treated_poly.transform(new_conc))
+    new_conc = np.array([[2.5]])
+    untreated_poly_pred_25 = untreated_model.predict(untreated_poly.transform(new_conc))
+    treated_poly_pred_25 = treated_model.predict(treated_poly.transform(new_conc))
     
-    print(f"Untreated Polynomial Prediction at 1.7 ppm: {untreated_poly_pred_17[0]:.3f}")
-    print(f"Treated Polynomial Prediction at 1.7 ppm: {treated_poly_pred_17[0]:.3f}")
+    print(f"Untreated Polynomial Prediction at 2.5 ppm: {untreated_poly_pred_25[0]:.3f} counts/min²")
+    print(f"Treated Polynomial Prediction at 2.5 ppm: {treated_poly_pred_25[0]:.3f} counts/min²")
 
     # Visualize the curve
     untreated_c_smooth = np.linspace(untreated_c.min(), untreated_c.max(), 100).reshape(-1,1)
