@@ -24,7 +24,7 @@ untreated_conc: concentration of substrate that is untreated with puromycin
 untreated_rate: enzyme reaction rates with substrate that is untreated with puromycin
 treated_conc: concentration of substrate that is treated with puromycin
 treated_rate: enzyme reaction rates with substrate that is treated with puromycin
-All concentrations are given in ppm (parts per million) and all reaction rates, in counts/min^2 """
+All concentrations are given in ppm (parts per million) and all reaction rates, in counts/min² """
 
 def process_data(filename):
     #Parse enzyme CSV data into separate concentration and rate lists by treatment group
@@ -75,8 +75,8 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     """ The following part of code calculates the R^2 score for the linear model:
     This score will tell the user what share of the variation of the dependent variable is due to the independent variable
 
-    An R^2 score of 1 represents a perfect fit and the lower teh score, the less the variation, in our case, of the reaction 
-    rate variation can be attributed to the substrate concentration change)"""
+    An R^2 score of 1 represents a perfect fit and the lower the score, the less the variation, in our case, of the reaction 
+    rate can be attributed to the substrate concentration change"""
 
     # 4- Training the Model and Evaluating R² Score
     untreated_model.fit(untreated_concentration, untreated_reaction)
@@ -149,8 +149,8 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     """ The following part of code calculates the R^2 score for the polynomial model:
     This score will tell the user what share of the variation of the dependent variable is due to the independent variable
 
-    An R^2 score of 1 represents a perfect fit and the lower teh score, the less the variation, in our case, of the reaction 
-    rate variation can be attributed to the substrate concentration change)"""
+    An R^2 score of 1 represents a perfect fit and the lower the score, the less the variation, in our case, of the reaction 
+    rate can be attributed to the substrate concentration change"""
 
     # R squared values for both sets of data
     r_squared = untreated_model.score(untreated_c_poly, untreated_r)
