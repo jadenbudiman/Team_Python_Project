@@ -92,7 +92,12 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     print(f"Treated Linear Equation: Reaction Rate = {treated_model.coef_[0]:.3f} * Concentration + {treated_model.intercept_:.3f}")
     print(f"The R-squared value for the Linear Regression of the treated data is: {treated_r2:.3f}")
 
-    # Make a prediction for 1.7 ppm using the linear model
+    """ Make a prediction for 1.7 ppm using the linear model 
+    
+    The predictions will allow the user to determine if the 
+    model predicts values that align with the theoretical and 
+    logical expectations"""
+
     untreated_pred_17 = untreated_model.predict([[1.7]])
     treated_pred_17 = treated_model.predict([[1.7]])
 
@@ -158,6 +163,12 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     print(f"The R-squared value for the Polynomial Regression of the untreated data is: {r_squared:.3f} ")
     r_2 = treated_model.score(treated_c_poly, treated_r)
     print(f"The R-squared value for the Polynomial Regression of the treated data is: {r_2:.3f} ")
+
+    """ Make a prediction for 1.7 ppm using the linear model 
+
+        The predictions will allow the user to determine if the 
+        model predicts values that align with the theoretical and 
+        logical expectations"""
 
     # Make predictions for 1.7 ppm using polynomial feature transformation
     new_conc = np.array([[1.7]])
@@ -245,6 +256,16 @@ def plot_density():
     plt.show()
 
 # [3] MAIN FUNCTION
+
+"""The main function calls the previously coded functions in a logical order 
+   and in the order of preferred appearance:
+   
+    1. Verifies that ``enzyme_data_2.csv`` can be read and prints its rows
+    2. Loads and splits concentration and reaction rate data into treated and
+       untreated groups via ``process_data``
+    3. Fits and plots linear and polynomial regressions for both groups
+       printing model coefficients and R² scores
+    4. Displays scatter, line, and density plots comparing the groups """
 
 def main():
     read_file()
