@@ -1,3 +1,6 @@
+# @ authors: Nada El Ouardi, Jaden Budiman, Celina Akrour
+# Learning Integratiion Assessment, Final Project
+
 import csv
 import matplotlib.pyplot as plt
 import numpy as np
@@ -70,13 +73,15 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
 
     # 4- Training the Model and Evaluating R² Score
     untreated_model.fit(untreated_x, untreated_y)
-    print(f"Untreated - Slope: {untreated_model.coef_[0]:.3f}, Intercept: {untreated_model.intercept_:.3f}")
     untreated_r2 = untreated_model.score(untreated_x, untreated_y)
+    print(f"Untreated - Slope: {untreated_model.coef_[0]:.3f}, Intercept: {untreated_model.intercept_:.3f}")
+    print(f"Untreated Linear Equation: Reaction Rate = {untreated_model.coef_[0]:.3f} * Concentration + {untreated_model.intercept_:.3f}")
     print(f"The R-squared value for the Linear Regression of the untreated data is: {untreated_r2:.3f}")
 
     treated_model.fit(treated_x, treated_y)
     treated_r2 = treated_model.score(treated_x, treated_y)
     print(f"Treated - Slope: {treated_model.coef_[0]:.3f}, Intercept: {treated_model.intercept_:.3f}")
+    print(f"Treated Linear Equation: Reaction Rate = {treated_model.coef_[0]:.3f} * Concentration + {treated_model.intercept_:.3f}")
     print(f"The R-squared value for the Linear Regression of the treated data is: {treated_r2:.3f}")
 
     # 5- Making Predictions: Predict values for the original X data
@@ -117,13 +122,15 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     untreated_c_poly = untreated_poly.fit_transform(untreated_c)
     untreated_model = LinearRegression()
     untreated_model.fit(untreated_c_poly, untreated_r)
-    print(f"Untreated - Coefficients (b1, b2): {untreated_model.coef_[0]:.3f}, {untreated_model.coef_[1]:.3f} | Intercept (b0): {untreated_model.intercept_:.3f}")
+    print(f"Untreated - Coefficients (b1, b2): {untreated_model.coef_[0]:.3f}, {untreated_model.coef_[1]:.3f}, Intercept (b0): {untreated_model.intercept_:.3f}")
+    print(f"Untreated Polynomial Equation: Reaction Rate = {untreated_model.coef_[1]:.3f} * Concentration^2 + {untreated_model.coef_[0]:.3f} * Concentration + {untreated_model.intercept_:.3f}")
 
     treated_poly = PolynomialFeatures(degree=2, include_bias=False)
     treated_c_poly = treated_poly.fit_transform(treated_c)
     treated_model = LinearRegression()
     treated_model.fit(treated_c_poly, treated_r)
-    print(f"Treated - Coefficients (b1, b2): {treated_model.coef_[0]:.3f}, {treated_model.coef_[1]:.3f} | Intercept (b0): {treated_model.intercept_:.3f}")
+    print(f"Treated - Coefficients (b1, b2): {treated_model.coef_[0]:.3f}, {treated_model.coef_[1]:.3f}, Intercept (b0): {treated_model.intercept_:.3f}")
+    print(f"Treated Polynomial Equation: Reaction Rate = {treated_model.coef_[1]:.3f} * Concentration^2 + {treated_model.coef_[0]:.3f} * Concentration + {treated_model.intercept_:.3f}")
 
     # R squared values for both sets of data
     r_squared = untreated_model.score(untreated_c_poly, untreated_r)
@@ -210,17 +217,13 @@ def plot_density(filename):
 
 def main():
     verify_data()
-    
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
-    
+    print(" ")
     fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate)
-    
+    print(" ")
     combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
-    
     scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
-    
     line_plot(untreated_conc, untreated_rate, treated_rate, treated_conc)
-    
     plot_density('enzyme_data.csv')
     
 # Running the full code
