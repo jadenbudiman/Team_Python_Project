@@ -1,13 +1,13 @@
 import csv
 import matplotlib.pyplot as plt
-
-import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
 import seaborn as sns
 import pandas as pd
+
+# [1] DATA HANDLING AND PROCESSING
 
 # The code below ensures that the file is detectable and readable.
 
@@ -45,9 +45,15 @@ def process_data(filename):
                 untreated_rate.append(float(row[2]))
     return untreated_conc,untreated_rate,treated_conc,treated_rate
 
+# [2] DATA MODELING AND REGRESSION TECHNIQUES
+
+# a) Linear Regression
+
 def fit_linear_regression(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
     plt.figure(figsize=(8, 6))
 
+    print("Linear Regression")
+    
     # 1- Preparing the data: Convert lists to NumPy arrays
     untreated_x = np.array(untreated_concentration)
     untreated_y = np.array(untreated_reaction)
@@ -64,7 +70,9 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
 
     # 4- Training the Model and Evaluating R² Score
     untreated_model.fit(untreated_x, untreated_y)
+    print(f"Untreated - Slope: {untreated_model.coef_[0]:.3f}, Intercept: {untreated_model.intercept_:.3f}")
     untreated_r2 = untreated_model.score(untreated_x, untreated_y)
+    print(f"Treated - Slope: {treated_model.coef_[0]:.3f}, Intercept: {treated_model.intercept_:.3f}")
     print(f"The R-squared value for the Linear Regression of the untreated data is: {untreated_r2:.3f}")
 
     treated_model.fit(treated_x, treated_y)
@@ -90,9 +98,13 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     plt.grid(True)
     plt.show()
 
+# b) Polynomial Regression 
+
 def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate):
     plt.figure(figsize=(12, 10))
 
+    print("Polynomial Regression")
+    
     #Prepare the untreated and treated data
     untreated_c = np.array(untreated_conc).reshape(-1,1)
     untreated_r = np.array(untreated_rate)
@@ -100,24 +112,26 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     treated_c = np.array(treated_conc).reshape(-1, 1)
     treated_r = np.array(treated_rate)
 
-    #Train the model
+    # Train the model
     untreated_poly = PolynomialFeatures(degree=2, include_bias=False)
     untreated_c_poly = untreated_poly.fit_transform(untreated_c)
     untreated_model = LinearRegression()
     untreated_model.fit(untreated_c_poly, untreated_r)
+    print(f"Untreated - Coefficients (b1, b2): {untreated_model.coef_[0]:.3f}, {untreated_model.coef_[1]:.3f} | Intercept (b0): {untreated_model.intercept_:.3f}")
 
     treated_poly = PolynomialFeatures(degree=2, include_bias=False)
     treated_c_poly = treated_poly.fit_transform(treated_c)
     treated_model = LinearRegression()
     treated_model.fit(treated_c_poly, treated_r)
+    print(f"Treated - Coefficients (b1, b2): {treated_model.coef_[0]:.3f}, {treated_model.coef_[1]:.3f} | Intercept (b0): {treated_model.intercept_:.3f}")
 
-    #R squared values for both sets of data
+    # R squared values for both sets of data
     r_squared = untreated_model.score(untreated_c_poly, untreated_r)
     print(f"The R-squared value for the Polynomial Regression of the untreated data is: {r_squared:.3f} ")
     r_2 = treated_model.score(treated_c_poly, treated_r)
     print(f"The R-squared value for the Polynomial Regression of the treated data is: {r_2:.3f} ")
 
-    #Visualize the curve
+    # Visualize the curve
     untreated_c_smooth = np.linspace(untreated_c.min(), untreated_c.max(), 100).reshape(-1,1)
     untreated_c_smooth_poly = untreated_poly.transform(untreated_c_smooth)
     untreated_r_smooth = untreated_model.predict(untreated_c_smooth_poly)
@@ -126,7 +140,7 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     treated_c_smooth_poly = treated_poly.transform(treated_c_smooth)
     treated_r_smooth = treated_model.predict(treated_c_smooth_poly)
 
-    #Adjust label and formatting, and displaying the graph
+    # Adjust label and formatting, and displaying the graph
     plt.scatter(untreated_c, untreated_r, color='blue', label='Untreated Data')
     plt.plot(untreated_c_smooth, untreated_r_smooth, color='blue', label='Untreated Polynomial Fit')
 
@@ -140,7 +154,8 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     plt.grid(True)
     plt.show()
 
-#Line Plot
+# c) Line Plot
+
 def line_plot (untreated_c, untreated_r, treated_r, treated_c):
     #Plot untreated experimental data
     plt.plot(untreated_c, untreated_r, marker = 'o', color = 'blue', label = "Untreated")
@@ -155,10 +170,11 @@ def line_plot (untreated_c, untreated_r, treated_r, treated_c):
     plt.grid(True)
     plt.legend()
 
-    #Display the graph
+    # Display the graph
     plt.show()
 
-# Scatter Plot
+# d) Scatter Plot
+
 def scatter_plot(untreated_concentration, untreated_reaction, treated_concentration, treated_reaction):
     plt.figure(figsize=(8, 6))
     plt.scatter(untreated_concentration, untreated_reaction, color='blue', label='Untreated Data')
@@ -169,6 +185,8 @@ def scatter_plot(untreated_concentration, untreated_reaction, treated_concentrat
     plt.legend()
     plt.grid(True)
     plt.show()
+
+# e) Density plot
 
 def plot_density(filename):
     raw_data = pd.read_csv(filename)
@@ -188,18 +206,23 @@ def plot_density(filename):
     plt.savefig("enzyme_rate_density_plot.png", dpi=300)
     plt.show()
 
+# [3] MAIN FUNCTION
+
 def main():
     verify_data()
+    
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
+    
     fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate)
-
+    
     combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
-
+    
     scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
-
+    
     line_plot(untreated_conc, untreated_rate, treated_rate, treated_conc)
-
+    
     plot_density('enzyme_data.csv')
+    
 # Running the full code
 
 main()
