@@ -60,14 +60,14 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     print("Linear Regression")
     
     # 1- Preparing the data: Convert lists to NumPy arrays
-    untreated_x = np.array(untreated_concentration)
-    untreated_y = np.array(untreated_reaction)
-    treated_x = np.array(treated_concentration)
-    treated_y = np.array(treated_reaction)
+    untreated_concentration = np.array(untreated_concentration)
+    untreated_reaction = np.array(untreated_reaction)
+    treated_concentration = np.array(treated_concentration)
+    treated_reaction = np.array(treated_reaction)
 
     # 2- Preparing X for Scikit-learn: Reshape X to a two-dimensional array
-    untreated_x = untreated_x.reshape(-1, 1)
-    treated_x = treated_x.reshape(-1, 1)
+    untreated_concentration = untreated_concentration.reshape(-1, 1)
+    treated_concentration = treated_concentration.reshape(-1, 1)
 
     # 3- Create the model: Initialize the LinearRegression
     untreated_model = LinearRegression()
@@ -80,14 +80,14 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     rate variation can be attributed to the substrate concentration change)"""
 
     # 4- Training the Model and Evaluating R² Score
-    untreated_model.fit(untreated_x, untreated_y)
-    untreated_r2 = untreated_model.score(untreated_x, untreated_y)
+    untreated_model.fit(untreated_concentration, untreated_reaction)
+    untreated_r2 = untreated_model.score(untreated_concentration, untreated_reaction)
     print(f"Untreated - Slope: {untreated_model.coef_[0]:.3f}, Intercept: {untreated_model.intercept_:.3f}")
     print(f"Untreated Linear Equation: Reaction Rate = {untreated_model.coef_[0]:.3f} * Concentration + {untreated_model.intercept_:.3f}")
     print(f"The R-squared value for the Linear Regression of the untreated data is: {untreated_r2:.3f}")
 
-    treated_model.fit(treated_x, treated_y)
-    treated_r2 = treated_model.score(treated_x, treated_y)
+    treated_model.fit(treated_concentration, treated_reaction)
+    treated_r2 = treated_model.score(treated_concentration, treated_reaction)
     print(f"Treated - Slope: {treated_model.coef_[0]:.3f}, Intercept: {treated_model.intercept_:.3f}")
     print(f"Treated Linear Equation: Reaction Rate = {treated_model.coef_[0]:.3f} * Concentration + {treated_model.intercept_:.3f}")
     print(f"The R-squared value for the Linear Regression of the treated data is: {treated_r2:.3f}")
@@ -100,15 +100,15 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     print(f"Treated Linear Prediction at 1.7 ppm: {treated_pred_17[0]:.3f}")
 
     # Generate predictions for plotting lines
-    untreated_y_predict = untreated_model.predict(untreated_x)
-    treated_y_predicted = treated_model.predict(treated_x)
+    untreated_reaction_predict = untreated_model.predict(untreated_concentration)
+    treated_reaction_predicted = treated_model.predict(treated_concentration)
 
     # 6- Visualizing the Regression Model: Plot scatter points and regression lines
     plt.scatter(untreated_concentration, untreated_reaction, color='blue', label='Untreated Data')
-    plt.plot(untreated_concentration, untreated_y_predict, color='blue', label='Untreated Linear Fit')
+    plt.plot(untreated_concentration, untreated_reaction_predict, color='blue', label='Untreated Linear Fit')
 
     plt.scatter(treated_concentration, treated_reaction, color='red', label='Treated Data')
-    plt.plot(treated_concentration, treated_y_predicted, color='red', label='Treated Linear Fit')
+    plt.plot(treated_concentration, treated_reaction_predicted, color='red', label='Treated Linear Fit')
 
     # Plot labels, title, legend, and display the graph
     plt.title("Enzyme Reaction Rate (counts/min²) vs. Substrate Concentration (ppm)")
