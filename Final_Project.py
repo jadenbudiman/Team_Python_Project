@@ -16,7 +16,7 @@ import pandas as pd
 
 def verify_data():
     try:
-        file = open('enzyme_data.csv','r')
+        file = open('enzyme_data_2.csv','r')
         reader = csv.reader(file)
         for row in reader:
             print(row)
@@ -40,7 +40,7 @@ def process_data(filename):
                continue
             if row[1].strip() == "" or row[2].strip() == "": # Check for empty cells
                continue 
-            if int(row[0]) <= 12:
+            if int(row[0]) <= 32:
                 treated_conc.append(float(row[1]))
                 treated_rate.append(float(row[2]))
             else: 
@@ -236,7 +236,7 @@ def main():
     verify_data()
 
     # Attributing data from the CSV file to lists in the code
-    untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
+    untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data_2.csv')
     print(" ")
 
     # Plotting graphs
@@ -245,7 +245,7 @@ def main():
     combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
     scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
     line_plot(untreated_conc, untreated_rate, treated_rate, treated_conc)
-    plot_density('enzyme_data.csv')
+    plot_density('enzyme_data_2.csv')
     
 # Running the full code
 
