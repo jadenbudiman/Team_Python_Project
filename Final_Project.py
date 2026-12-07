@@ -232,9 +232,14 @@ def plot_density(filename):
 # [3] MAIN FUNCTION
 
 def main():
+    # Calling function that verifies data
     verify_data()
+
+    # Attributing data from the CSV file to lists in the code
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data.csv')
     print(" ")
+
+    # Plotting graphs
     fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate)
     print(" ")
     combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
