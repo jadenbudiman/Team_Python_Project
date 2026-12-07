@@ -15,7 +15,7 @@ import pandas as pd
 def read_file():
     '''Read 'enzyme_data_2.csv' into a pandas DataFrame and return it'''
     try:
-        return pd.read_csv('enzyme_data_2.csv')
+        return pd.read_csv('enzyme_data_2.csv') 
     except FileNotFoundError:
         print("File not found")
 
@@ -24,11 +24,10 @@ untreated_conc: concentration of substrate that is untreated with puromycin
 untreated_rate: enzyme reaction rates with substrate that is untreated with puromycin
 treated_conc: concentration of substrate that is treated with puromycin
 treated_rate: enzyme reaction rates with substrate that is treated with puromycin
-
-ALl concentrations are given in ppm (parts per million) and all reaction rates, in counts/min^2 """
+All concentrations are given in ppm (parts per million) and all reaction rates, in counts/min² """
 
 def process_data(filename):
-    '''Parse enzyme CSV data into separate concentration and rate lists by treatment group'''
+    #Parse enzyme CSV data into separate concentration and rate lists by treatment group
     untreated_conc = []
     untreated_rate = []
     treated_conc = []
@@ -76,8 +75,8 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     """ The following part of code calculates the R^2 score for the linear model:
     This score will tell the user what share of the variation of the dependent variable is due to the independent variable
 
-    An R^2 score of 1 represents a perfect fit and the lower teh score, the less the variation, in our case, of the reaction 
-    rate variation can be attributed to the substrate concentration change)"""
+    An R^2 score of 1 represents a perfect fit and the lower the score, the less the variation, in our case, of the reaction 
+    rate can be attributed to the substrate concentration change"""
 
     # 4- Training the Model and Evaluating R² Score
     untreated_model.fit(untreated_concentration, untreated_reaction)
@@ -92,17 +91,12 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     print(f"Treated Linear Equation: Reaction Rate = {treated_model.coef_[0]:.3f} * Concentration + {treated_model.intercept_:.3f}")
     print(f"The R-squared value for the Linear Regression of the treated data is: {treated_r2:.3f}")
 
-    """ Make a prediction for 1.7 ppm using the linear model 
-    
-    The predictions will allow the user to determine if the 
-    model predicts values that align with the theoretical and 
-    logical expectations"""
+    # Make a prediction for 1.7 ppm using the linear model
+    untreated_pred_25 = untreated_model.predict([[2.5]])
+    treated_pred_25 = treated_model.predict([[2.5]])
 
-    untreated_pred_17 = untreated_model.predict([[1.7]])
-    treated_pred_17 = treated_model.predict([[1.7]])
-
-    print(f"Untreated Linear Prediction at 1.7 ppm: {untreated_pred_17[0]:.3f}")
-    print(f"Treated Linear Prediction at 1.7 ppm: {treated_pred_17[0]:.3f}")
+    print(f"Untreated Linear Prediction at 2.5 ppm: {untreated_pred_25[0]:.3f} counts/min²")
+    print(f"Treated Linear Prediction at 2.5 ppm: {treated_pred_25[0]:.3f} counts/min²")
 
     # Generate predictions for plotting lines
     untreated_reaction_predict = untreated_model.predict(untreated_concentration)
@@ -155,8 +149,8 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     """ The following part of code calculates the R^2 score for the polynomial model:
     This score will tell the user what share of the variation of the dependent variable is due to the independent variable
 
-    An R^2 score of 1 represents a perfect fit and the lower teh score, the less the variation, in our case, of the reaction 
-    rate variation can be attributed to the substrate concentration change)"""
+    An R^2 score of 1 represents a perfect fit and the lower the score, the less the variation, in our case, of the reaction 
+    rate can be attributed to the substrate concentration change"""
 
     # R squared values for both sets of data
     r_squared = untreated_model.score(untreated_c_poly, untreated_r)
@@ -164,19 +158,13 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     r_2 = treated_model.score(treated_c_poly, treated_r)
     print(f"The R-squared value for the Polynomial Regression of the treated data is: {r_2:.3f} ")
 
-    """ Make a prediction for 1.7 ppm using the linear model 
-
-        The predictions will allow the user to determine if the 
-        model predicts values that align with the theoretical and 
-        logical expectations"""
-
     # Make predictions for 1.7 ppm using polynomial feature transformation
-    new_conc = np.array([[1.7]])
-    untreated_poly_pred_17 = untreated_model.predict(untreated_poly.transform(new_conc))
-    treated_poly_pred_17 = treated_model.predict(treated_poly.transform(new_conc))
+    new_conc = np.array([[2.5]])
+    untreated_poly_pred_25 = untreated_model.predict(untreated_poly.transform(new_conc))
+    treated_poly_pred_25 = treated_model.predict(treated_poly.transform(new_conc))
     
-    print(f"Untreated Polynomial Prediction at 1.7 ppm: {untreated_poly_pred_17[0]:.3f}")
-    print(f"Treated Polynomial Prediction at 1.7 ppm: {treated_poly_pred_17[0]:.3f}")
+    print(f"Untreated Polynomial Prediction at 2.5 ppm: {untreated_poly_pred_25[0]:.3f} counts/min²")
+    print(f"Treated Polynomial Prediction at 2.5 ppm: {treated_poly_pred_25[0]:.3f} counts/min²")
 
     # Visualize the curve
     untreated_c_smooth = np.linspace(untreated_c.min(), untreated_c.max(), 100).reshape(-1,1)
@@ -256,16 +244,6 @@ def plot_density():
     plt.show()
 
 # [3] MAIN FUNCTION
-
-"""The main function calls the previously coded functions in a logical order 
-   and in the order of preferred appearance:
-   
-    1. Verifies that ``enzyme_data_2.csv`` can be read and prints its rows
-    2. Loads and splits concentration and reaction rate data into treated and
-       untreated groups via ``process_data``
-    3. Fits and plots linear and polynomial regressions for both groups
-       printing model coefficients and R² scores
-    4. Displays scatter, line, and density plots comparing the groups """
 
 def main():
     read_file()
