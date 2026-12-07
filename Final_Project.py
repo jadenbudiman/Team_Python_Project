@@ -72,11 +72,11 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     untreated_model.fit(untreated_x, untreated_y)
     print(f"Untreated - Slope: {untreated_model.coef_[0]:.3f}, Intercept: {untreated_model.intercept_:.3f}")
     untreated_r2 = untreated_model.score(untreated_x, untreated_y)
-    print(f"Treated - Slope: {treated_model.coef_[0]:.3f}, Intercept: {treated_model.intercept_:.3f}")
     print(f"The R-squared value for the Linear Regression of the untreated data is: {untreated_r2:.3f}")
 
     treated_model.fit(treated_x, treated_y)
     treated_r2 = treated_model.score(treated_x, treated_y)
+    print(f"Treated - Slope: {treated_model.coef_[0]:.3f}, Intercept: {treated_model.intercept_:.3f}")
     print(f"The R-squared value for the Linear Regression of the treated data is: {treated_r2:.3f}")
 
     # 5- Making Predictions: Predict values for the original X data
