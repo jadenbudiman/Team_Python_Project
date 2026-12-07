@@ -1,5 +1,5 @@
 # @ authors: Nada El Ouardi, Jaden Budiman, Celina Akrour
-# Learning Integratiion Assessment, Final Project
+# Learning Integration Assessment, Final Project
 
 import csv
 import matplotlib.pyplot as plt
@@ -117,7 +117,7 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
 
     print("Polynomial Regression")
     
-    #Prepare the untreated and treated data
+    # Prepare the untreated and treated data
     untreated_c = np.array(untreated_conc).reshape(-1,1)
     untreated_r = np.array(untreated_rate)
 
@@ -179,13 +179,13 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
 # c) Line Plot
 
 def line_plot (untreated_c, untreated_r, treated_r, treated_c):
-    #Plot untreated experimental data
+    # Plot untreated experimental data
     plt.plot(untreated_c, untreated_r, marker = 'o', color = 'blue', label = "Untreated")
 
-    #Plot treated experimental data
+    # Plot treated experimental data
     plt.plot(treated_c, treated_r, marker = 'o', color = 'red', label = "Treated")
 
-    #Add graph labels, title and formatting
+    # Add graph labels, title and formatting
     plt.title("Rate of Reaction as a Function of Substrate Concentration")
     plt.xlabel("Concentration (ppm)")
     plt.ylabel("Rate of reaction (counts/min^2)")
