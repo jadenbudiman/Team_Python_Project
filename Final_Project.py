@@ -14,13 +14,9 @@ import pandas as pd
 
 # The code below ensures that the file is detectable and readable.
 
-def verify_data():
+def open_file():
     try:
-        file = open('enzyme_data_2.csv','r')
-        reader = csv.reader(file)
-        for row in reader:
-            print(row)
-        file.close()
+        return pd.read_csv('enzyme_data_2.csv')
     except FileNotFoundError:
         print("File not found")
 
@@ -210,9 +206,9 @@ def scatter_plot(untreated_concentration, untreated_reaction, treated_concentrat
 
 # e) Density plot
 
-def plot_density(filename):
+def plot_density():
     # Reading the file
-    raw_data = pd.read_csv(filename)
+    raw_data = open_file()
     plt.figure(figsize=(8, 5))
 
     # Generating the density plot
@@ -233,7 +229,7 @@ def plot_density(filename):
 
 def main():
     # Calling function that verifies data
-    verify_data()
+    open_file()
 
     # Attributing data from the CSV file to lists in the code
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data_2.csv')
@@ -245,7 +241,7 @@ def main():
     combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
     scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
     line_plot(untreated_conc, untreated_rate, treated_rate, treated_conc)
-    plot_density('enzyme_data_2.csv')
+    plot_density()
     
 # Running the full code
 
