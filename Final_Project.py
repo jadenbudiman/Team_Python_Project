@@ -84,7 +84,14 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     print(f"Treated Linear Equation: Reaction Rate = {treated_model.coef_[0]:.3f} * Concentration + {treated_model.intercept_:.3f}")
     print(f"The R-squared value for the Linear Regression of the treated data is: {treated_r2:.3f}")
 
-    # 5- Making Predictions: Predict values for the original X data
+    # Make a prediction for 1.7 ppm using the linear model
+    untreated_pred_17 = untreated_model.predict([[1.7]])
+    treated_pred_17 = treated_model.predict([[1.7]])
+
+    print(f"Untreated Linear Prediction at 1.7 ppm: {untreated_pred_17[0]:.3f}")
+    print(f"Treated Linear Prediction at 1.7 ppm: {treated_pred_17[0]:.3f}")
+
+    # Generate predictions for plotting lines
     untreated_y_predict = untreated_model.predict(untreated_x)
     treated_y_predicted = treated_model.predict(treated_x)
 
@@ -137,6 +144,14 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     print(f"The R-squared value for the Polynomial Regression of the untreated data is: {r_squared:.3f} ")
     r_2 = treated_model.score(treated_c_poly, treated_r)
     print(f"The R-squared value for the Polynomial Regression of the treated data is: {r_2:.3f} ")
+
+    # Make predictions for 1.7 ppm using polynomial feature transformation
+    new_conc = np.array([[1.7]])
+    untreated_poly_pred_17 = untreated_model.predict(untreated_poly.transform(new_conc))
+    treated_poly_pred_17 = treated_model.predict(treated_poly.transform(new_conc))
+    
+    print(f"Untreated Polynomial Prediction at 1.7 ppm: {untreated_poly_pred_17[0]:.3f}")
+    print(f"Treated Polynomial Prediction at 1.7 ppm: {treated_poly_pred_17[0]:.3f}")
 
     # Visualize the curve
     untreated_c_smooth = np.linspace(untreated_c.min(), untreated_c.max(), 100).reshape(-1,1)
