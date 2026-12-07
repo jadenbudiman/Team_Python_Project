@@ -19,6 +19,14 @@ def read_file():
     except FileNotFoundError:
         print("File not found")
 
+""" The code below processes the data, attributing data to new lists:
+untreated_conc: concentration of substrate that is untreated with puromycin
+untreated_rate: enzyme reaction rates with substrate that is untreated with puromycin
+treated_conc: concentration of substrate that is treated with puromycin
+treated_rate: enzyme reaction rates with substrate that is treated with puromycin
+
+ALl concentrations are given in ppm (parts per million) and all reaction rates, in counts/min^2 """
+
 def process_data(filename):
     '''Parse enzyme CSV data into separate concentration and rate lists by treatment group'''
     untreated_conc = []
@@ -64,6 +72,12 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     # 3- Create the model: Initialize the LinearRegression
     untreated_model = LinearRegression()
     treated_model = LinearRegression()
+
+    """ The following part of code calculates the R^2 score for the linear model:
+    This score will tell the user what share of the variation of the dependent variable is due to the independent variable
+
+    An R^2 score of 1 represents a perfect fit and the lower teh score, the less the variation, in our case, of the reaction 
+    rate variation can be attributed to the substrate concentration change)"""
 
     # 4- Training the Model and Evaluating R² Score
     untreated_model.fit(untreated_x, untreated_y)
@@ -132,6 +146,12 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     treated_model.fit(treated_c_poly, treated_r)
     print(f"Treated - Coefficients (b1, b2): {treated_model.coef_[0]:.3f}, {treated_model.coef_[1]:.3f}, Intercept (b0): {treated_model.intercept_:.3f}")
     print(f"Treated Polynomial Equation: Reaction Rate = {treated_model.coef_[1]:.3f} * Concentration^2 + {treated_model.coef_[0]:.3f} * Concentration + {treated_model.intercept_:.3f}")
+
+    """ The following part of code calculates the R^2 score for the polynomial model:
+    This score will tell the user what share of the variation of the dependent variable is due to the independent variable
+
+    An R^2 score of 1 represents a perfect fit and the lower teh score, the less the variation, in our case, of the reaction 
+    rate variation can be attributed to the substrate concentration change)"""
 
     # R squared values for both sets of data
     r_squared = untreated_model.score(untreated_c_poly, untreated_r)
