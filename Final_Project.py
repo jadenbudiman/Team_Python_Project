@@ -211,6 +211,7 @@ def scatter_plot(untreated_concentration, untreated_reaction, treated_concentrat
 # e) Density plot
 
 def plot_density(filename):
+    # Reading the file
     raw_data = pd.read_csv(filename)
     plt.figure(figsize=(8, 5))
 
@@ -223,7 +224,7 @@ def plot_density(filename):
     plt.ylabel("Probability Density", fontsize=10)
     plt.grid(True, linestyle="--", alpha=0.5)
 
-    # Save the plot for your final report and display it
+    # Saving and displaying plot
     plt.tight_layout()
     plt.savefig("enzyme_rate_density_plot.png", dpi=300)
     plt.show()
