@@ -266,7 +266,6 @@ def plot_density():
     4. Displays scatter, line, and density plots comparing the groups """
 
 def main():
-    read_file()
 
     # Attributing data from the CSV file to lists in the code
     untreated_conc,untreated_rate,treated_conc,treated_rate = process_data('enzyme_data_2.csv')
