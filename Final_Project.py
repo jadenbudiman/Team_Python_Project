@@ -297,7 +297,7 @@ def plot_density():
 
 def save_results(results, filename="regression_summary.csv"):
     """Save regression summary results to a CSV file using Python text I/O."""
-    header = "group,model,intercept,b1,b2,r2,pred_at_1_7_ppm\n"
+    header = "group,model,intercept,b1,b2,r2,pred_at_2_5_ppm\n"
     with open(filename, "w") as file:
         file.write(header)
         for row in results:
@@ -313,13 +313,12 @@ def save_results(results, filename="regression_summary.csv"):
 """The main function calls the previously coded functions in a logical order 
    and in the order of preferred appearance:
 
-    1. Verifies that ``enzyme_data_2.csv`` can be read and prints its rows
-    2. Loads and splits concentration and reaction rate data into treated and
+    1. Loads and splits concentration and reaction rate data into treated and
        untreated groups via ``process_data``
-    3. Fits and plots linear and polynomial regressions for both groups
+    2. Fits and plots linear and polynomial regressions for both groups
        printing model coefficients and R² scores
-    4. Displays scatter, line, and density plots comparing the groups
-    5. Saves the data in a CSV file titled 'regression_summary.csv'
+    3. Displays scatter, line, and density plots comparing the groups
+    4. Saves the data in a CSV file titled 'regression_summary.csv'
     """
 
 def main():
