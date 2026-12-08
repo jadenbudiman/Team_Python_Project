@@ -123,6 +123,26 @@ def fit_linear_regression(untreated_concentration, untreated_reaction, treated_c
     plt.grid(True)
     plt.show()
 
+    untreated_result = {
+        "group": "untreated",
+        "model": "linear",
+        "intercept": untreated_model.intercept_,
+        "b1": untreated_model.coef_[0],
+        "b2": "",
+        "r2": untreated_r2,
+        "pred_2_5_ppm": untreated_pred_25[0],
+    }
+    treated_result = {
+        "group": "treated",
+        "model": "linear",
+        "intercept": treated_model.intercept_,
+        "b1": treated_model.coef_[0],
+        "b2": "",
+        "r2": treated_r2,
+        "pred_2_5_ppm": treated_pred_25[0],
+    }
+    return [untreated_result, treated_result]
+
 # b) Polynomial Regression 
 
 def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate):
@@ -199,6 +219,26 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
     plt.grid(True)
     plt.show()
 
+    untreated_result = {
+        "group": "untreated",
+        "model": "polynomial",
+        "intercept": untreated_model.intercept_,
+        "b1": untreated_model.coef_[0],
+        "b2": untreated_model.coef_[1],
+        "r2": r_squared,
+        "pred_2_5_ppm": untreated_poly_pred_25[0],
+    }
+    treated_result = {
+        "group": "treated",
+        "model": "polynomial",
+        "intercept": treated_model.intercept_,
+        "b1": treated_model.coef_[0],
+        "b2": treated_model.coef_[1],
+        "r2": r_2,
+        "pred_2_5_ppm": treated_poly_pred_25[0],
+    }
+    return [untreated_result, treated_result]
+
 # c) Line Plot
 
 def line_plot (untreated_c, untreated_r, treated_c, treated_r):
@@ -253,7 +293,22 @@ def plot_density():
     plt.savefig("enzyme_rate_density_plot.png", dpi=300)
     plt.show()
 
-# [3] MAIN FUNCTION
+# [3] SAVE OUTPUT DATA
+
+def save_results(results, filename="regression_summary.csv"):
+    """Save regression summary results to a CSV file using Python text I/O."""
+    header = "group,model,intercept,b1,b2,r2,pred_at_1_7_ppm\n"
+    with open(filename, "w") as file:
+        file.write(header)
+        for row in results:
+            line = (
+                f"{row['group']},{row['model']},{row['intercept']:.4f},"
+                f"{row['b1']:.4f},{row['b2']},{row['r2']:.4f},"
+                f"{row['pred_2_5_ppm']:.4f}\n"
+            )
+            file.write(line)
+
+# [4] MAIN FUNCTION
 
 """The main function calls the previously coded functions in a logical order 
    and in the order of preferred appearance:
@@ -263,7 +318,9 @@ def plot_density():
        untreated groups via ``process_data``
     3. Fits and plots linear and polynomial regressions for both groups
        printing model coefficients and R² scores
-    4. Displays scatter, line, and density plots comparing the groups """
+    4. Displays scatter, line, and density plots comparing the groups
+    5. Saves the data in a CSV file titled 'regression_summary.csv'
+    """
 
 def main():
 
@@ -272,13 +329,14 @@ def main():
     print(" ")
 
     # Plotting graphs
-    fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate)
+    results = []
+    results.extend(fit_linear_regression(untreated_conc, untreated_rate, treated_conc, treated_rate))
     print(" ")
-    combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
-    scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
+    results.extend(combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate))
     line_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
     plot_density()
-    
+    save_results(results)
+
 # Running the full code
 
 main()
