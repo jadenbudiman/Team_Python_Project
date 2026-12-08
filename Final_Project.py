@@ -201,7 +201,7 @@ def combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_
 
 # c) Line Plot
 
-def line_plot (untreated_c, untreated_r, treated_r, treated_c):
+def line_plot (untreated_c, untreated_r, treated_c, treated_r):
     # Plot untreated experimental data
     plt.plot(untreated_c, untreated_r, marker = 'o', color = 'blue', label = "Untreated")
 
@@ -276,7 +276,7 @@ def main():
     print(" ")
     combined_polynomial_regression_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
     scatter_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
-    line_plot(untreated_conc, untreated_rate, treated_rate, treated_conc)
+    line_plot(untreated_conc, untreated_rate, treated_conc, treated_rate)
     plot_density()
     
 # Running the full code
